@@ -45,8 +45,6 @@ jobs:
             git push origin HEAD:main
           fi
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - run: npm run build:pages
       - uses: actions/upload-pages-artifact@v4
         with:

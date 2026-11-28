@@ -4,6 +4,8 @@ Month-first Instagram calendar, with Week for full captions, colored responsibil
 
 ## GitHub Pages
 
+One-time repository setup: in Settings → Pages, select **GitHub Actions** as Source. Site creation requires a repository administrator; the default workflow token cannot perform that initial setup. Run manual publishing workflows on **main** only.
+
 Pages reads `public/data/instagram.json`: no Devin login, running VM or database server is required. No storefront source/history or private customer data is included.
 
 The publishing workflow refreshes daily at **00:17 UTC**, on main pushes, or via **Run workflow** in [Actions](https://github.com/stephaniesgao/stemina-content-planner/actions/workflows/pages.yml). GitHub may delay scheduled runs. It checks grid and Reels in an anonymous browser, verifies publication dates, retains history/views and deploys Pages. Instagram blocks retain verified data with original check times and visible warnings.

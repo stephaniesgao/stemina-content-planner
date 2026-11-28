@@ -1,0 +1,26 @@
+{
+  "name": "stemina-content-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "refresh": "node scripts/refresh-instagram.mjs",
+    "build:pages": "VITE_GITHUB_PAGES=true BASE_PATH=/stemina-content-planner/ vite build"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.7.0",
+    "vite": "6.4.6"
+  }
+}

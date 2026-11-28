@@ -2,6 +2,13 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {createPagesApi} from "../pages-data.mjs";
 import {refreshSnapshot} from "../snapshot.mjs";
+import {readFileSync} from "node:fs";
+test("the repository ships verified public data for a clean Pages build",()=>{
+  const data=JSON.parse(readFileSync(new URL("../public/data/instagram.json",import.meta.url),"utf8"));
+  assert.ok(data.posts.length>0);
+  assert.ok(data.posts.every(post=>/^https:\/\/www\.instagram\.com\/stemina\.stmn\/(reel|p)\/[\w-]+\/$/.test(post.permalink)));
+  assert.ok(data.instagram.url.includes("stemina.stmn"));
+});
 test("Pages shares cached snapshots, allows manual reload, and rejects writes",async()=>{
   let calls=0;
   const snapshot={posts:[{id:"reel"}],instagram:{followers:226}};
